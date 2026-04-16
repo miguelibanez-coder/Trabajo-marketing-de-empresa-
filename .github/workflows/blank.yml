@@ -1,0 +1,899 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
+import { useState } from "react";
+
+const palette = {
+  bg: "#0a0a0f",
+  surface: "#12121a",
+  card: "#1a1a28",
+  accent: "#7c3aed",
+  accentBright: "#a855f7",
+  neon: "#22d3ee",
+  neonDim: "#0e7490",
+  gold: "#f59e0b",
+  text: "#e2e8f0",
+  muted: "#94a3b8",
+  border: "#2e2e45",
+  red: "#f43f5e",
+  green: "#10b981",
+};
+
+const styles = {
+  app: {
+    fontFamily: "'Courier New', monospace",
+    background: palette.bg,
+    color: palette.text,
+    minHeight: "100vh",
+    padding: "0",
+  },
+  hero: {
+    background: `linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%)`,
+    borderBottom: `1px solid ${palette.border}`,
+    padding: "60px 40px 50px",
+    position: "relative",
+    overflow: "hidden",
+    textAlign: "center",
+  },
+  heroGlow: {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "500px",
+    height: "300px",
+    background: "radial-gradient(ellipse, rgba(124,58,237,0.18) 0%, transparent 70%)",
+    pointerEvents: "none",
+  },
+  gameTitle: {
+    fontSize: "56px",
+    fontWeight: "900",
+    letterSpacing: "12px",
+    color: "#fff",
+    textTransform: "uppercase",
+    textShadow: `0 0 30px ${palette.accentBright}, 0 0 60px rgba(124,58,237,0.4)`,
+    margin: "0 0 8px",
+  },
+  tagline: {
+    fontSize: "14px",
+    letterSpacing: "4px",
+    color: palette.neon,
+    textTransform: "uppercase",
+    margin: "0 0 24px",
+  },
+  badge: {
+    display: "inline-block",
+    background: `linear-gradient(90deg, ${palette.accent}, ${palette.neonDim})`,
+    color: "#fff",
+    padding: "6px 18px",
+    borderRadius: "2px",
+    fontSize: "11px",
+    letterSpacing: "3px",
+    textTransform: "uppercase",
+    fontWeight: "700",
+  },
+  nav: {
+    display: "flex",
+    overflowX: "auto",
+    borderBottom: `1px solid ${palette.border}`,
+    background: palette.surface,
+    padding: "0",
+    gap: "0",
+    scrollbarWidth: "none",
+  },
+  navBtn: (active) => ({
+    padding: "14px 22px",
+    background: active ? `rgba(124,58,237,0.15)` : "transparent",
+    color: active ? palette.accentBright : palette.muted,
+    border: "none",
+    borderBottom: active ? `2px solid ${palette.accentBright}` : "2px solid transparent",
+    cursor: "pointer",
+    fontSize: "11px",
+    letterSpacing: "2px",
+    textTransform: "uppercase",
+    fontWeight: "700",
+    whiteSpace: "nowrap",
+    transition: "all 0.2s",
+  }),
+  main: {
+    maxWidth: "900px",
+    margin: "0 auto",
+    padding: "40px 24px",
+  },
+  section: {
+    marginBottom: "56px",
+  },
+  sectionHeader: {
+    display: "flex",
+    alignItems: "center",
+    gap: "14px",
+    marginBottom: "24px",
+    paddingBottom: "14px",
+    borderBottom: `1px solid ${palette.border}`,
+  },
+  sectionNum: {
+    width: "32px",
+    height: "32px",
+    background: `linear-gradient(135deg, ${palette.accent}, ${palette.neonDim})`,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "13px",
+    fontWeight: "900",
+    borderRadius: "2px",
+    flexShrink: 0,
+  },
+  sectionTitle: {
+    fontSize: "18px",
+    fontWeight: "900",
+    letterSpacing: "3px",
+    textTransform: "uppercase",
+    color: "#fff",
+    margin: 0,
+  },
+  card: {
+    background: palette.card,
+    border: `1px solid ${palette.border}`,
+    borderRadius: "4px",
+    padding: "24px",
+    marginBottom: "16px",
+  },
+  cardAccent: {
+    background: palette.card,
+    border: `1px solid ${palette.accent}`,
+    borderLeft: `3px solid ${palette.accent}`,
+    borderRadius: "4px",
+    padding: "20px 24px",
+    marginBottom: "16px",
+  },
+  label: {
+    fontSize: "10px",
+    letterSpacing: "3px",
+    textTransform: "uppercase",
+    color: palette.neon,
+    fontWeight: "700",
+    marginBottom: "8px",
+    display: "block",
+  },
+  value: {
+    fontSize: "15px",
+    color: palette.text,
+    lineHeight: "1.7",
+  },
+  grid2: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "16px",
+  },
+  grid3: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr 1fr",
+    gap: "14px",
+  },
+  highlight: {
+    color: palette.accentBright,
+    fontWeight: "700",
+  },
+  neonText: {
+    color: palette.neon,
+    fontWeight: "700",
+  },
+  goldText: {
+    color: palette.gold,
+    fontWeight: "700",
+  },
+  pill: (color) => ({
+    display: "inline-block",
+    background: `${color}22`,
+    color: color,
+    border: `1px solid ${color}55`,
+    padding: "3px 10px",
+    borderRadius: "2px",
+    fontSize: "11px",
+    letterSpacing: "1px",
+    fontWeight: "700",
+    marginRight: "6px",
+    marginBottom: "6px",
+  }),
+  gameCover: {
+    width: "100%",
+    height: "220px",
+    background: `linear-gradient(135deg, #1a0a2e 0%, #0a1628 40%, #0f1a0a 100%)`,
+    border: `1px solid ${palette.border}`,
+    borderRadius: "4px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    overflow: "hidden",
+    marginBottom: "16px",
+  },
+  coverGlow: {
+    position: "absolute",
+    width: "200px",
+    height: "200px",
+    background: "radial-gradient(circle, rgba(124,58,237,0.3) 0%, transparent 70%)",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+  },
+  coverTitle: {
+    fontSize: "36px",
+    fontWeight: "900",
+    letterSpacing: "10px",
+    color: "#fff",
+    textShadow: `0 0 20px ${palette.accentBright}`,
+    zIndex: 1,
+    textTransform: "uppercase",
+  },
+  coverSub: {
+    fontSize: "11px",
+    letterSpacing: "4px",
+    color: palette.neon,
+    zIndex: 1,
+    marginTop: "8px",
+  },
+  priceTag: {
+    background: `linear-gradient(135deg, ${palette.accent}, ${palette.neonDim})`,
+    padding: "20px 32px",
+    borderRadius: "4px",
+    textAlign: "center",
+    display: "inline-block",
+  },
+  priceNum: {
+    fontSize: "48px",
+    fontWeight: "900",
+    color: "#fff",
+    lineHeight: 1,
+  },
+  logoBox: {
+    background: "#0a0a0f",
+    border: `2px solid ${palette.accentBright}`,
+    borderRadius: "4px",
+    width: "120px",
+    height: "120px",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    margin: "0 auto 16px",
+    boxShadow: `0 0 20px rgba(124,58,237,0.3)`,
+  },
+  logoIcon: {
+    fontSize: "40px",
+    lineHeight: 1,
+  },
+  logoText: {
+    fontSize: "10px",
+    letterSpacing: "3px",
+    color: palette.accentBright,
+    fontWeight: "900",
+    textTransform: "uppercase",
+    marginTop: "4px",
+  },
+  packageBox: {
+    background: "#0a0a0f",
+    border: `1px solid ${palette.border}`,
+    borderRadius: "4px",
+    padding: "20px",
+    textAlign: "center",
+    position: "relative",
+    overflow: "hidden",
+  },
+  packageIcon: {
+    fontSize: "40px",
+    marginBottom: "8px",
+    display: "block",
+  },
+  infoRow: {
+    display: "flex",
+    gap: "12px",
+    alignItems: "flex-start",
+    marginBottom: "12px",
+  },
+  infoIcon: {
+    fontSize: "18px",
+    flexShrink: 0,
+    marginTop: "2px",
+  },
+  quoteBox: {
+    borderLeft: `3px solid ${palette.neon}`,
+    paddingLeft: "16px",
+    margin: "16px 0",
+    fontStyle: "italic",
+    color: palette.muted,
+    fontSize: "14px",
+    lineHeight: "1.7",
+  },
+  strategyBox: (color) => ({
+    background: `${color}11`,
+    border: `1px solid ${color}44`,
+    borderTop: `3px solid ${color}`,
+    borderRadius: "4px",
+    padding: "20px",
+    textAlign: "center",
+  }),
+  channelFlow: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    padding: "24px",
+    background: "#0a0a0f",
+    border: `1px solid ${palette.border}`,
+    borderRadius: "4px",
+  },
+  flowNode: (color) => ({
+    background: `${color}22`,
+    border: `1px solid ${color}`,
+    color: color,
+    padding: "10px 18px",
+    borderRadius: "3px",
+    fontSize: "12px",
+    letterSpacing: "1px",
+    fontWeight: "700",
+    textAlign: "center",
+  }),
+  arrow: {
+    color: palette.muted,
+    fontSize: "18px",
+    flexShrink: 0,
+  },
+};
+
+const sections = ["Segmentación", "Producto", "Precio", "Promoción", "Distribución"];
+
+export default function MarketingPlan() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <div style={styles.app}>
+      {/* Hero */}
+      <div style={styles.hero}>
+        <div style={styles.heroGlow} />
+        <div style={{ fontSize: "11px", letterSpacing: "4px", color: palette.muted, textTransform: "uppercase", marginBottom: "16px" }}>
+          Plan de Marketing · Economía de la Empresa
+        </div>
+        <h1 style={styles.gameTitle}>ECHO REALM</h1>
+        <p style={styles.tagline}>Tu mente es el mapa. Tu miedo es el enemigo.</p>
+        <div style={styles.badge}>NexusMind Studios · 2025</div>
+      </div>
+
+      {/* Nav */}
+      <nav style={styles.nav}>
+        {sections.map((s, i) => (
+          <button key={i} style={styles.navBtn(active === i)} onClick={() => setActive(i)}>
+            {String(i + 1).padStart(2, "0")} {s}
+          </button>
+        ))}
+      </nav>
+
+      <main style={styles.main}>
+
+        {/* ===== 1. SEGMENTACIÓN ===== */}
+        {active === 0 && (
+          <div style={styles.section}>
+            <div style={styles.sectionHeader}>
+              <div style={styles.sectionNum}>01</div>
+              <h2 style={styles.sectionTitle}>Segmentación de Mercado</h2>
+            </div>
+
+            <div style={styles.cardAccent}>
+              <span style={styles.label}>¿A qué segmento nos dirigimos?</span>
+              <p style={styles.value}>
+                <span style={styles.highlight}>ECHO REALM</span> se dirige a <span style={styles.highlight}>jóvenes adultos de 18 a 30 años</span>, aficionados a los videojuegos de narrativa profunda, puzzles psicológicos y experiencias inmersivas tipo <em>indie</em>. Son consumidores que buscan algo más que entretenimiento: quieren <span style={styles.neonText}>una historia que les haga pensar</span>, con una atmósfera cargada de misterio.
+              </p>
+              <p style={{ ...styles.value, marginTop: "12px" }}>
+                La <strong>necesidad que satisface</strong> es la de evasión emocional e intelectual: el deseo de vivir una experiencia única y memorable que combine tensión narrativa con resolución de puzzles. Es el equivalente a leer una gran novela o ver una película de autor, pero de forma interactiva.
+              </p>
+            </div>
+
+            <div style={styles.card}>
+              <span style={styles.label}>Criterios de segmentación utilizados</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "8px" }}>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🌍</span>
+                  <div>
+                    <span style={styles.highlight}>Geográfico · </span>
+                    <span style={styles.value}>Mercado internacional a través de plataformas digitales (Steam, itch.io). Sin restricción geográfica. Localización al inglés y español en el lanzamiento.</span>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>👤</span>
+                  <div>
+                    <span style={styles.highlight}>Demográfico · </span>
+                    <span style={styles.value}>Edad: 18–30 años. Sin distinción de género. Estudiantes universitarios o trabajadores con poder adquisitivo medio-alto para el ocio digital.</span>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🧠</span>
+                  <div>
+                    <span style={styles.highlight}>Psicográfico · </span>
+                    <span style={styles.value}>Personalidad introspectiva, curiosa y creativa. Estilo de vida ligado a la cultura gamer indie, el cine de autor y la literatura de ciencia ficción o thriller.</span>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🎮</span>
+                  <div>
+                    <span style={styles.highlight}>Conductual · </span>
+                    <span style={styles.value}>Usuarios frecuentes de plataformas digitales. Han jugado títulos como <em>Hollow Knight</em>, <em>Disco Elysium</em> o <em>Inside</em>. Valoran la narrativa por encima del espectáculo gráfico. Suelen leer reseñas antes de comprar.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ ...styles.card, marginTop: "0" }}>
+              <span style={styles.label}>Estrategia de segmentación</span>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "12px", marginTop: "12px" }}>
+                <div style={styles.strategyBox(palette.muted)}>
+                  <div style={{ fontSize: "20px", marginBottom: "6px" }}>📡</div>
+                  <div style={{ fontSize: "11px", letterSpacing: "2px", color: palette.muted, fontWeight: "700" }}>INDIFERENCIADA</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, marginTop: "6px", opacity: 0.6 }}>Todos por igual</div>
+                </div>
+                <div style={styles.strategyBox(palette.accentBright)}>
+                  <div style={{ fontSize: "20px", marginBottom: "6px" }}>🎯</div>
+                  <div style={{ fontSize: "11px", letterSpacing: "2px", color: palette.accentBright, fontWeight: "700" }}>CONCENTRADA ✓</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, marginTop: "6px" }}>Un nicho específico</div>
+                </div>
+                <div style={styles.strategyBox(palette.muted)}>
+                  <div style={{ fontSize: "20px", marginBottom: "6px" }}>🔀</div>
+                  <div style={{ fontSize: "11px", letterSpacing: "2px", color: palette.muted, fontWeight: "700" }}>DIFERENCIADA</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, marginTop: "6px", opacity: 0.6 }}>Varios segmentos</div>
+                </div>
+              </div>
+              <div style={{ ...styles.quoteBox, marginTop: "20px" }}>
+                Hemos elegido la <span style={{ color: palette.accentBright, fontStyle: "normal", fontWeight: 700 }}>estrategia concentrada</span> porque somos una empresa nueva con recursos limitados. Especializarnos en el nicho <em>gamer indie adulto</em> nos permite diseñar un producto perfectamente ajustado a sus gustos y comunicarnos con ellos de forma muy directa. El documento señala que esta estrategia ofrece <em>"alta especialización"</em> como ventaja clave, lo que encaja perfectamente con el mundo del videojuego indie donde la autenticidad y la identidad de marca son decisivas. Rolex, el ejemplo del temario, también eligió un único segmento y domina su nicho. Nosotros queremos hacer lo mismo en el mercado indie.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== 2. PRODUCTO ===== */}
+        {active === 1 && (
+          <div style={styles.section}>
+            <div style={styles.sectionHeader}>
+              <div style={styles.sectionNum}>02</div>
+              <h2 style={styles.sectionTitle}>Producto</h2>
+            </div>
+
+            {/* Cover visual */}
+            <div style={styles.gameCover}>
+              <div style={styles.coverGlow} />
+              <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, background: "radial-gradient(ellipse at 30% 70%, rgba(34,211,238,0.07) 0%, transparent 60%)" }} />
+              <div style={{ zIndex: 1, textAlign: "center" }}>
+                <div style={{ fontSize: "60px", marginBottom: "-8px" }}>🌀</div>
+                <div style={styles.coverTitle}>ECHO REALM</div>
+                <div style={styles.coverSub}>A Psychological Puzzle Experience</div>
+                <div style={{ display: "flex", gap: "8px", justifyContent: "center", marginTop: "12px" }}>
+                  {["PUZZLE", "THRILLER", "NARRATIVO", "INDIE"].map(t => (
+                    <span key={t} style={styles.pill(palette.neon)}>{t}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div style={{ textAlign: "center", fontSize: "11px", color: palette.muted, letterSpacing: "2px", marginBottom: "24px" }}>
+              ↑ PORTADA DEL JUEGO — Concepto visual del producto
+            </div>
+
+            <div style={styles.card}>
+              <span style={styles.label}>Atributos del producto</span>
+              <div style={styles.grid2}>
+                <div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>🎮</span>
+                    <div>
+                      <span style={styles.highlight}>Género: </span>
+                      <span style={styles.value}>Puzzle psicológico / Thriller narrativo</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>⏱️</span>
+                    <div>
+                      <span style={styles.highlight}>Duración: </span>
+                      <span style={styles.value}>8–12 horas de juego + finales alternativos</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>🖥️</span>
+                    <div>
+                      <span style={styles.highlight}>Plataformas: </span>
+                      <span style={styles.value}>PC (Windows/Mac) · Consolas next-gen</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>🎨</span>
+                    <div>
+                      <span style={styles.highlight}>Estética visual: </span>
+                      <span style={styles.value}>Arte 2.5D, paleta oscura con destellos de neón violeta y cian. Influencia del expresionismo y el pixel art de alta resolución.</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>🔊</span>
+                    <div>
+                      <span style={styles.highlight}>Música: </span>
+                      <span style={styles.value}>Banda sonora original de ambient electrónico oscuro. 18 temas originales.</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>📖</span>
+                    <div>
+                      <span style={styles.highlight}>Narrativa: </span>
+                      <span style={styles.value}>Guion original de 80.000 palabras. 4 finales distintos según decisiones del jugador.</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>⭐</span>
+                    <div>
+                      <span style={styles.highlight}>Calidad: </span>
+                      <span style={styles.value}>Indie premium. Sin microtransacciones. Experiencia completa en una sola compra.</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>♿</span>
+                    <div>
+                      <span style={styles.highlight}>Accesibilidad: </span>
+                      <span style={styles.value}>Subtítulos, opciones de daltónico, ajuste de dificultad de puzzles.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* MARCA */}
+            <div style={styles.cardAccent}>
+              <span style={styles.label}>Marca</span>
+              <div style={{ display: "flex", gap: "24px", alignItems: "flex-start", flexWrap: "wrap" }}>
+                <div style={{ textAlign: "center", flexShrink: 0 }}>
+                  <div style={styles.logoBox}>
+                    <span style={styles.logoIcon}>⬡</span>
+                    <span style={styles.logoText}>NexusMind</span>
+                  </div>
+                  <div style={{ fontSize: "11px", color: palette.muted, letterSpacing: "2px" }}>LOGO EMPRESA</div>
+                </div>
+                <div style={{ flex: 1, minWidth: "220px" }}>
+                  <div style={{ marginBottom: "14px" }}>
+                    <span style={styles.label}>Nombre</span>
+                    <span style={{ fontSize: "22px", fontWeight: "900", color: "#fff", letterSpacing: "4px" }}>NEXUSMIND STUDIOS</span>
+                  </div>
+                  <div style={{ marginBottom: "14px" }}>
+                    <span style={styles.label}>Eslogan</span>
+                    <span style={{ fontSize: "16px", fontStyle: "italic", color: palette.accentBright }}>"Where your mind becomes the game."</span>
+                  </div>
+                  <div>
+                    <span style={styles.label}>Estrategia de marca</span>
+                    <span style={{ ...styles.pill(palette.accentBright) }}>MARCA ÚNICA</span>
+                    <p style={{ ...styles.value, marginTop: "8px", fontSize: "13px" }}>
+                      Usamos <span style={styles.highlight}>marca única</span> porque solo tenemos un producto. Toda la inversión en publicidad y notoriedad se concentra en una sola identidad (NexusMind Studios + Echo Realm), lo que maximiza el impacto con recursos limitados. Como señala el temario, esto permite <em>"ahorrar costes en publicidad"</em> ya que se hace para toda la marca a la vez. Si en el futuro lanzamos otro juego, el nombre de NexusMind Studios ya tendrá reputación construida.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ENVASE */}
+            <div style={styles.card}>
+              <span style={styles.label}>Envase y etiquetado</span>
+              <div style={styles.grid3}>
+                <div style={styles.packageBox}>
+                  <span style={styles.packageIcon}>💿</span>
+                  <div style={{ fontSize: "12px", fontWeight: "700", color: palette.neon, letterSpacing: "1px", marginBottom: "6px" }}>EDICIÓN DIGITAL</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, lineHeight: "1.6" }}>
+                    Portada descargable en alta resolución. Icono animado en Steam. Tarjeta digital de presentación.
+                  </div>
+                </div>
+                <div style={{ ...styles.packageBox, border: `1px solid ${palette.gold}55` }}>
+                  <span style={styles.packageIcon}>📦</span>
+                  <div style={{ fontSize: "12px", fontWeight: "700", color: palette.gold, letterSpacing: "1px", marginBottom: "6px" }}>EDICIÓN FÍSICA DELUXE</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, lineHeight: "1.6" }}>
+                    Caja negra mate con serigrafía de neón. Manual de arte (48 pág.). USB con la BSO. Pin metálico del logo.
+                  </div>
+                </div>
+                <div style={styles.packageBox}>
+                  <span style={styles.packageIcon}>🏷️</span>
+                  <div style={{ fontSize: "12px", fontWeight: "700", color: palette.accentBright, letterSpacing: "1px", marginBottom: "6px" }}>ETIQUETADO</div>
+                  <div style={{ fontSize: "12px", color: palette.muted, lineHeight: "1.6" }}>
+                    Rating PEGI 16. Plataformas compatibles. Idiomas incluidos. Código QR a página oficial.
+                  </div>
+                </div>
+              </div>
+              <div style={{ ...styles.quoteBox, marginTop: "16px" }}>
+                El envase físico premium busca convertirse en un objeto coleccionable para el segmento target. Como explica el documento, <em>"el envase puede provocar un impacto decisivo para la compra del producto"</em> ya que es lo primero que ve el consumidor. En el mundo indie, una edición física cuidada genera mucho contenido orgánico en redes sociales (unboxings).
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== 3. PRECIO ===== */}
+        {active === 2 && (
+          <div style={styles.section}>
+            <div style={styles.sectionHeader}>
+              <div style={styles.sectionNum}>03</div>
+              <h2 style={styles.sectionTitle}>Precio</h2>
+            </div>
+
+            <div style={{ display: "flex", gap: "20px", flexWrap: "wrap", marginBottom: "24px" }}>
+              <div style={{ ...styles.card, flex: 1, minWidth: "180px", textAlign: "center" }}>
+                <span style={styles.label}>Edición Digital</span>
+                <div style={styles.priceTag}>
+                  <div style={styles.priceNum}>19,99€</div>
+                  <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)", marginTop: "4px", letterSpacing: "2px" }}>PRECIO DE LANZAMIENTO</div>
+                </div>
+                <div style={{ marginTop: "12px", fontSize: "12px", color: palette.muted }}>Precio habitual: 24,99€</div>
+              </div>
+              <div style={{ ...styles.card, flex: 1, minWidth: "180px", textAlign: "center", border: `1px solid ${palette.gold}44` }}>
+                <span style={{ ...styles.label, color: palette.gold }}>Edición Deluxe Física</span>
+                <div style={{ ...styles.priceTag, background: `linear-gradient(135deg, ${palette.gold}, #b45309)` }}>
+                  <div style={styles.priceNum}>44,99€</div>
+                  <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.7)", marginTop: "4px", letterSpacing: "2px" }}>EDICIÓN COLECCIONISTA</div>
+                </div>
+                <div style={{ marginTop: "12px", fontSize: "12px", color: palette.muted }}>Limitada a 2.000 unidades</div>
+              </div>
+            </div>
+
+            <div style={styles.cardAccent}>
+              <span style={styles.label}>Método de fijación de precio utilizado</span>
+              <div style={{ display: "flex", gap: "12px", marginBottom: "12px" }}>
+                <span style={styles.pill(palette.accentBright)}>BASADO EN LA COMPETENCIA</span>
+                <span style={styles.pill(palette.neon)}>BASADO EN LA DEMANDA</span>
+              </div>
+              <p style={styles.value}>
+                Hemos combinado los dos métodos. En primer lugar, analizamos el <span style={styles.highlight}>mercado indie en Steam</span>: la mayoría de los juegos indie de narrativa/puzzle de calidad similar (Hollow Knight: 14,99€; Inside: 19,99€; Disco Elysium: 39,99€) se mueven en el rango de 15–25€. Situamos el precio en 19,99€, alineado con la competencia directa, lo que da credibilidad al producto sin sobrepasar la barrera psicológica de los 20€.
+              </p>
+              <p style={{ ...styles.value, marginTop: "10px" }}>
+                Además hemos tenido en cuenta la demanda: nuestro target está dispuesto a pagar ese precio por una experiencia premium sin microtransacciones, que es un valor diferencial muy apreciado por este segmento.
+              </p>
+              <div style={styles.quoteBox}>
+                No hemos usado el método basado solo en el coste porque en el videojuego indie el <span style={styles.neonText}>valor percibido es clave</span>. Un juego puede costar muy poco de producir y venderse a 20€ si la experiencia lo justifica, o puede costar mucho y no funcionar. El temario señala que el precio <em>"comunica al mercado el posicionamiento de la empresa"</em>: un precio de 4,99€ nos haría parecer un producto de baja calidad.
+              </div>
+            </div>
+
+            <div style={styles.card}>
+              <span style={styles.label}>Estrategia de fijación de precios para el lanzamiento</span>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
+                <div style={{ ...styles.strategyBox(palette.accentBright), textAlign: "left", padding: "16px 20px" }}>
+                  <div style={{ fontSize: "20px", marginBottom: "6px" }}>🪝</div>
+                  <div style={{ fontSize: "11px", letterSpacing: "2px", color: palette.accentBright, fontWeight: "700", marginBottom: "8px" }}>ESTRATEGIA ELEGIDA: PENETRACIÓN</div>
+                  <p style={{ fontSize: "13px", color: palette.text, lineHeight: "1.6", margin: 0 }}>
+                    Precio de lanzamiento: <strong>19,99€</strong> (vs. precio habitual 24,99€). Durante las primeras 2 semanas el precio es un 20% inferior al habitual para captar la mayor base de jugadores posible y generar reseñas rápidamente en Steam.
+                  </p>
+                </div>
+                <div style={{ ...styles.strategyBox(palette.muted), textAlign: "left", padding: "16px 20px", opacity: 0.6 }}>
+                  <div style={{ fontSize: "20px", marginBottom: "6px" }}>🍦</div>
+                  <div style={{ fontSize: "11px", letterSpacing: "2px", color: palette.muted, fontWeight: "700", marginBottom: "8px" }}>DESCARTADA: DESCREMADO</div>
+                  <p style={{ fontSize: "13px", color: palette.muted, lineHeight: "1.6", margin: 0 }}>
+                    No la usamos porque somos una marca nueva sin comunidad establecida. Sin fans previos, empezar con precio alto sería suicida.
+                  </p>
+                </div>
+              </div>
+              <div style={{ ...styles.quoteBox, marginTop: "16px" }}>
+                La <span style={styles.highlight}>estrategia de penetración</span> es ideal para nosotros: somos nuevos, no tenemos comunidad previa y necesitamos masa crítica de jugadores rápidamente. En Steam el algoritmo favorece a los juegos con muchas reseñas recientes, por lo que arrancar con precio bajo impulsa el círculo virtuoso de ventas → reseñas → visibilidad → más ventas.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== 4. PROMOCIÓN ===== */}
+        {active === 3 && (
+          <div style={styles.section}>
+            <div style={styles.sectionHeader}>
+              <div style={styles.sectionNum}>04</div>
+              <h2 style={styles.sectionTitle}>Promoción y Comunicación</h2>
+            </div>
+
+            <div style={{ ...styles.card, marginBottom: "8px" }}>
+              <span style={styles.label}>Objetivo de comunicación según el ciclo de vida</span>
+              <p style={styles.value}>
+                En la fase de <span style={styles.highlight}>introducción</span> (lanzamiento), el objetivo es <span style={styles.neonText}>informar</span>: que el mayor número de personas de nuestro target sepa que Echo Realm existe. Una vez superado el lanzamiento, en la fase de crecimiento, el objetivo cambia a <span style={styles.accentBright}>persuadir</span>.
+              </p>
+            </div>
+
+            {/* INSTRUMENTO 1 */}
+            <div style={{ ...styles.card, border: `1px solid ${palette.red}44`, borderLeft: `3px solid ${palette.red}` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "8px" }}>
+                <span style={styles.label}>Instrumento 1</span>
+                <span style={styles.pill(palette.red)}>MARKETING DIRECTO + REDES SOCIALES</span>
+              </div>
+              <div style={styles.infoRow}>
+                <span style={styles.infoIcon}>📱</span>
+                <div>
+                  <p style={{ ...styles.value, marginBottom: "10px" }}>
+                    Campaña en <span style={styles.highlight}>TikTok, Instagram y YouTube</span> dirigida específicamente a nuestro target. Publicaremos teasers atmosféricos del juego, clips de gameplay de puzzles sin spoilers y contenido "detrás de las cámaras" del proceso de desarrollo.
+                  </p>
+                  <p style={styles.value}>
+                    Colaboraremos con <span style={styles.neonText}>3–5 streamers y youtubers mid-tier</span> especializados en juegos indie (50k–300k seguidores) para que jueguen en directo durante el lanzamiento. Este enfoque es más auténtico y económico que colaborar con grandes influencers.
+                  </p>
+                </div>
+              </div>
+              <div style={styles.quoteBox}>
+                Elegimos este instrumento porque el temario señala que el marketing directo <em>"permite personalizar el producto al cliente"</em> y llega directamente a través de internet. Nuestro target vive en estas plataformas y confía más en la recomendación de un streamer que en un anuncio de TV. Además, el coste es muy inferior a la publicidad convencional.
+              </div>
+            </div>
+
+            {/* INSTRUMENTO 2 */}
+            <div style={{ ...styles.card, border: `1px solid ${palette.green}44`, borderLeft: `3px solid ${palette.green}` }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "8px" }}>
+                <span style={styles.label}>Instrumento 2</span>
+                <span style={styles.pill(palette.green)}>PROMOCIÓN EN VENTAS</span>
+              </div>
+              <div style={styles.infoRow}>
+                <span style={styles.infoIcon}>🎁</span>
+                <div>
+                  <p style={{ ...styles.value, marginBottom: "10px" }}>
+                    Durante el primer mes ofreceremos una <span style={styles.highlight}>demo gratuita</span> (primeras 2 horas del juego) para eliminar la barrera de entrada. Además, incluiremos un <span style={styles.neonText}>20% de descuento de lanzamiento</span> durante 2 semanas.
+                  </p>
+                  <p style={styles.value}>
+                    Pasados 6 meses del lanzamiento, aprovechamos los <span style={styles.highlight}>Steam Sales</span> (rebajas de verano e invierno) para ofrecer el juego al 40% de descuento. Esto reactiva las ventas en cada edición de las grandes ofertas de Steam.
+                  </p>
+                </div>
+              </div>
+              <div style={styles.quoteBox}>
+                El temario indica que la promoción en ventas es perfecta para <em>"dar a conocer un producto nuevo a los consumidores"</em>. La demo actúa como muestra gratuita que permite al jugador comprobar la calidad antes de pagar, reduciendo el riesgo percibido. Es una práctica habitual y muy efectiva en el mercado indie: <em>Hollow Knight</em> empezó así.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ===== 5. DISTRIBUCIÓN ===== */}
+        {active === 4 && (
+          <div style={styles.section}>
+            <div style={styles.sectionHeader}>
+              <div style={styles.sectionNum}>05</div>
+              <h2 style={styles.sectionTitle}>Distribución</h2>
+            </div>
+
+            <div style={styles.card}>
+              <span style={styles.label}>Canales de distribución seleccionados</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "8px" }}>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🖥️</span>
+                  <div>
+                    <span style={{ ...styles.highlight, fontSize: "14px" }}>Steam (PC/Mac)</span>
+                    <p style={{ ...styles.value, fontSize: "13px", marginTop: "4px" }}>Principal canal de distribución digital. Mayor plataforma de videojuegos del mundo con más de 130 millones de usuarios activos. Acceso directo al público indie.</p>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🎮</span>
+                  <div>
+                    <span style={{ ...styles.highlight, fontSize: "14px" }}>PlayStation Store / Xbox / Nintendo eShop</span>
+                    <p style={{ ...styles.value, fontSize: "13px", marginTop: "4px" }}>Distribución digital en consolas. Más adelante al lanzamiento (3–6 meses) para ampliar el alcance. Canales intermediados por las propias plataformas.</p>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>🌐</span>
+                  <div>
+                    <span style={{ ...styles.highlight, fontSize: "14px" }}>Itch.io + Web propia</span>
+                    <p style={{ ...styles.value, fontSize: "13px", marginTop: "4px" }}>Canal alternativo para la comunidad indie más purista. Menores comisiones. La web propia permite venta directa (mayor margen) y relación directa con fans.</p>
+                  </div>
+                </div>
+                <div style={styles.infoRow}>
+                  <span style={styles.infoIcon}>📦</span>
+                  <div>
+                    <span style={{ ...styles.highlight, fontSize: "14px" }}>Distribuidor físico especializado (GAME / Amazon)</span>
+                    <p style={{ ...styles.value, fontSize: "13px", marginTop: "4px" }}>Solo para la edición Deluxe física limitada. A través de minoristas especializados. Volumen pequeño (2.000 unidades).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Canal flow diagram */}
+            <div style={styles.card}>
+              <span style={styles.label}>Esquema del canal de distribución</span>
+              <div style={styles.channelFlow}>
+                <div style={styles.flowNode(palette.accentBright)}>NexusMind<br />Studios<br />(Fabricante)</div>
+                <div style={styles.arrow}>→</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  <div style={styles.flowNode(palette.neon)}>Steam / eShop<br />(Intermediario digital)</div>
+                  <div style={styles.flowNode(palette.gold)}>GAME / Amazon<br />(Minorista físico)</div>
+                  <div style={styles.flowNode(palette.green)}>Web Propia<br />(Directo)</div>
+                </div>
+                <div style={styles.arrow}>→</div>
+                <div style={styles.flowNode(palette.text)}>Consumidor<br />Final</div>
+              </div>
+            </div>
+
+            <div style={styles.cardAccent}>
+              <span style={styles.label}>Tipo de canal y estrategia de distribución</span>
+
+              <div style={styles.grid2}>
+                <div>
+                  <span style={{ ...styles.label, color: palette.gold }}>Tipos de canal</span>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>⚡</span>
+                    <div>
+                      <span style={styles.highlight}>Canal directo: </span>
+                      <span style={{ fontSize: "13px", color: palette.text }}>Venta a través de nuestra propia web. Sin intermediarios. Mayor margen por venta.</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>📡</span>
+                    <div>
+                      <span style={styles.highlight}>Canal corto: </span>
+                      <span style={{ fontSize: "13px", color: palette.text }}>Steam, eShop, PS Store actúan como único intermediario entre nosotros y el consumidor.</span>
+                    </div>
+                  </div>
+                  <div style={styles.infoRow}>
+                    <span style={styles.infoIcon}>🔗</span>
+                    <div>
+                      <span style={styles.highlight}>Canal largo: </span>
+                      <span style={{ fontSize: "13px", color: palette.text }}>Solo para la edición física: Fabricante → Distribuidor → GAME → Consumidor.</span>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <span style={{ ...styles.label, color: palette.neon }}>Estrategia de distribución</span>
+                  <div style={{ ...styles.strategyBox(palette.neon), textAlign: "left", padding: "14px 16px" }}>
+                    <span style={{ fontSize: "11px", letterSpacing: "2px", color: palette.neon, fontWeight: "700" }}>✓ DISTRIBUCIÓN SELECTIVA</span>
+                    <p style={{ fontSize: "13px", color: palette.text, lineHeight: "1.6", margin: "8px 0 0" }}>
+                      No queremos estar en todos lados (intensiva), pero tampoco en un punto exclusivo. Elegimos pocos canales cuidadosamente seleccionados donde está nuestro target: Steam, las stores de consola principales e itch.io.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div style={styles.quoteBox}>
+                La <span style={styles.neonText}>distribución selectiva</span> es la mejor opción porque nuestro producto es de <span style={styles.highlight}>compra reflexiva y precio medio-alto</span> (el temario indica que esta estrategia se usa para "productos de compra menos frecuente y de precio más elevado"). No necesitamos estar en todos los canales posibles; necesitamos estar donde está nuestro segmento meta. Esto también nos permite mantener una imagen de marca coherente y de calidad, evitando que el juego aparezca rebajado en plataformas de descuentos genéricos que dañarían el posicionamiento.
+              </div>
+            </div>
+
+            {/* Footer resumen */}
+            <div style={{ ...styles.card, background: "#0a0a0f", textAlign: "center", marginTop: "8px" }}>
+              <div style={{ fontSize: "11px", letterSpacing: "3px", color: palette.muted, marginBottom: "12px" }}>RESUMEN DEL MARKETING MIX</div>
+              <div style={{ display: "flex", justifyContent: "center", gap: "16px", flexWrap: "wrap" }}>
+                {[
+                  ["🎮", "PRODUCTO", "Echo Realm · Indie Psicológico"],
+                  ["💜", "PRECIO", "19,99€ · Penetración"],
+                  ["📣", "PROMOCIÓN", "Social Media + Demo"],
+                  ["🌐", "DISTRIBUCIÓN", "Steam + Selectiva"],
+                ].map(([icon, label, val]) => (
+                  <div key={label} style={{ textAlign: "center", minWidth: "120px" }}>
+                    <div style={{ fontSize: "24px" }}>{icon}</div>
+                    <div style={{ fontSize: "10px", letterSpacing: "2px", color: palette.accentBright, fontWeight: "700", margin: "4px 0 2px" }}>{label}</div>
+                    <div style={{ fontSize: "11px", color: palette.muted }}>{val}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+      </main>
+    </div>
+  );
+}
